@@ -158,6 +158,8 @@ td, th { text-wrap: balance; }
 .pill--primary svg { color: var(--primary-icon); }
 .pill--secondary { background: var(--surface); color: var(--text); border: 1px solid var(--surface-border); }
 .pill:active { transform: scale(0.97); opacity: 0.8; }
+.store-badge { display: inline-block; line-height: 0; border-radius: 10px; }
+.store-badge img { display: block; }
 .badge { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--pill-border); font: 700 12px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
 
 /* ---------- Sections ---------- */

@@ -16,17 +16,17 @@
 
   <div class="get" id="download">
     <!--
-      TODO(launch): replace the "Coming soon" badge below with the App Store link
-      once ClockCheck is live (the app's App Store ID is on its App Store Connect
-      page). Use Apple's official "Download on the App Store" badge artwork from
-      https://developer.apple.com/app-store/marketing/guidelines/ (don't redraw it),
-      saved locally in /assets so no third party is contacted, e.g.:
-        <a href="https://apps.apple.com/app/idXXXXXXXXXX">
-          <img src="/assets/app-store-badge.svg" width="156" height="52" alt="Download on the App Store">
-        </a>
-      Then run build.py again.
+      Apple's official "Download on the App Store" badge (artwork from
+      https://developer.apple.com/app-store/marketing/guidelines/, not redrawn), saved in /assets so no
+      third party is contacted: black on the light page, white on the dark one. Both are 119.7 x 40 at
+      their own size; shown at 52 high, as Apple's guidelines allow. Don't recolour or crop them.
     -->
-    <span class="badge">Coming soon to the App Store</span>
+    <a class="store-badge" href="https://apps.apple.com/app/id6819135896">
+      <picture>
+        <source srcset="/assets/app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+        <img src="/assets/app-store-badge-black.svg" width="156" height="52" alt="Download on the App Store">
+      </picture>
+    </a>
     <p class="muted">For iPhone. Free, with no ads.</p>
   </div>
 
