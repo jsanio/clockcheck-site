@@ -34,7 +34,8 @@
       _apps-script folder's deployment once the Android version is out and the list is deleted).
       Nothing is sent until someone taps "Notify me". data-endpoint is the Google Apps Script web app that
       appends one row to the private "ClockCheck Android list" sheet (see _apps-script/android-list.gs).
-      While it says ENDPOINT-NOT-SET-YET the form stays hidden and the email link shows instead.
+      Set to the deployed web app ("ClockCheck Android list" script, deployment "Android sign-up v1"). If it is ever
+      set back to ENDPOINT-NOT-SET-YET, the form stays hidden and the email link shows instead.
       data-consent is the version label of the consent wording below: change both together, and add the
       new label to ALLOWED_CONSENT_VERSIONS in the script.
     -->
@@ -44,7 +45,7 @@
         <span class="link">Get an email when Android is ready</span>
       </summary>
       <div class="panel">
-        <form class="notify-form" data-notify data-endpoint="ENDPOINT-NOT-SET-YET" data-consent="2026-11-29-v1" method="post" hidden>
+        <form class="notify-form" data-notify data-endpoint="https://script.google.com/macros/s/AKfycbzb6jldrzWRpNqkEtIqyO_TiE1sSuE6_qmaMidlUnWUciK7vEeBuFouY-unK9G8vriy/exec" data-consent="2026-11-29-v1" method="post" hidden>
           <label class="visually-hidden" for="notify-email">Email address</label>
           <input id="notify-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Your email" required maxlength="254">
           <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
