@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClockCheck: Watch Accuracy</title>
+<meta name="description" content="Hold your mechanical watch to your iPhone for 20 seconds and ClockCheck tells you how many seconds a day it gains or loses. Free, private, no account.">
+<link rel="canonical" href="https://clockcheck.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClockCheck">
+<meta property="og:title" content="ClockCheck: Watch Accuracy">
+<meta property="og:description" content="Hold your mechanical watch to your iPhone for 20 seconds and ClockCheck tells you how many seconds a day it gains or loses. Free, private, no account.">
+<meta property="og:url" content="https://clockcheck.app/">
+<meta property="og:image" content="https://clockcheck.app/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClockCheck. How true is your watch? Find out in just 20 seconds. A watch dial with its hands at 10:05.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClockCheck: Watch Accuracy">
+<meta name="twitter:description" content="Hold your mechanical watch to your iPhone for 20 seconds and ClockCheck tells you how many seconds a day it gains or loses. Free, private, no account.">
+<meta name="twitter:image" content="https://clockcheck.app/assets/og-card.png">
+<meta name="twitter:image:alt" content="ClockCheck. How true is your watch? Find out in just 20 seconds. A watch dial with its hands at 10:05.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A2A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Figtree-400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSerif-400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/motion.js" defer></script>
+
+<style id="android-mockup">
+  /* Mock-up styles. If one is chosen, these move into assets/site.css. */
+  .notify-form { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+  .notify-form input[type="email"] {
+    flex: 1 1 170px; min-width: 0; min-height: 52px; padding: 12px 22px; border-radius: 999px;
+    border: 1px solid var(--pill-border); background: var(--surface); color: var(--text);
+    font: 400 17px/22px var(--font-body);
+  }
+  .notify-form input[type="email"]::placeholder { color: var(--text-secondary); opacity: 1; }
+  .notify-form input[type="email"]:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .notify-form button { cursor: pointer; border: 0; flex: 0 0 auto; }
+
+  /* Option A: one quiet line */
+  .get--a { display: block; }
+  .get--a .store-badge { display: inline-block; }
+  .get--a p { margin: 12px 0 0; }
+  .get--a a.text-link { color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 600; }
+
+  /* Option B: two doors */
+  .get--b { align-items: flex-start; }
+  .door {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 1px; box-sizing: border-box;
+    width: 156px; height: 52px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--pill-border);
+    color: var(--text); text-decoration: none; background: transparent;
+  }
+  .door small { font: 600 11px/1 var(--font-body); letter-spacing: 0.04em; color: var(--text-secondary); }
+  .door strong { font: 600 22px/1.05 var(--font-body); letter-spacing: -0.01em; }
+  .get--b .after { flex-basis: 100%; margin: 4px 0 0; }
+  details.notify { flex-basis: 100%; margin: 0; }
+  details.notify > summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    font: 600 17px/22px var(--font-body); color: var(--text);
+  }
+  details.notify > summary::-webkit-details-marker { display: none; }
+  details.notify > summary span.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  details.notify > summary svg { transition: transform 200ms ease; }
+  details.notify[open] > summary svg { transform: rotate(90deg); }
+  details.notify .panel { margin: 8px 0 0; max-width: 460px; }
+  details.notify .fine { margin: 10px 0 0; }
+
+  /* Option C: its own section */
+  .android { background: var(--surface); border: 1px solid var(--surface-border); border-radius: 30px; padding: 32px 24px; }
+  .android .title { margin: 0; }
+  .android .lead { margin: 12px 0 24px; }
+  .android .fine { margin: 12px 0 0; }
+  .android .notify-form { max-width: 480px; }
+  @media (min-width: 820px) { .android { padding: 56px; } }
+  .soon-link { margin: 0; }
+  .soon-link a { color: var(--text); font-weight: 600; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+  .motion .reveal { opacity: 1 !important; transform: none !important; }
+  #download { scroll-margin-top: 96px; }
+  #android-card { scroll-margin-top: 24px; }
+
+  /* A label on the sheet that is not part of the design */
+  .mock-tag { display: none; position: fixed; top: 8px; right: 8px; z-index: 99; font: 700 11px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: #1E1C1A; color: #F4EFE6; opacity: .85; }
+</style>
+</head>
+<body><div class="mock-tag">Design: Android B</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-current="page"><img src="/assets/icon-64.png" alt="" width="32" height="32">ClockCheck</a>
+    <nav class="topnav" aria-label="Main"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <section class="hero" aria-labelledby="app-name">
+    <!-- The watch dial from the app icon, hands at 10:05. Line art, cropped off the corner. -->
+    <svg class="hero-motif" viewBox="0 0 230 230" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+      <circle cx="115" cy="115" r="108" stroke-opacity=".3" stroke-width="2.7"/>
+      <circle cx="115" cy="115" r="93.85" stroke-opacity=".45" stroke-width="4.3" stroke-dasharray="1.5 8.33" transform="rotate(-90.46 115 115)"/>
+      <circle cx="115" cy="115" r="89.5" stroke-opacity=".8" stroke-width="13" stroke-dasharray="5.9 40.96" transform="rotate(-91.89 115 115)"/>
+      <line x1="115" y1="115" x2="71.3" y2="87.2" stroke-opacity=".85" stroke-width="8.1" stroke-linecap="round"/>
+      <line x1="115" y1="115" x2="152.8" y2="49.5" stroke-opacity=".85" stroke-width="5.7" stroke-linecap="round"/>
+      <circle cx="115" cy="115" r="6.9" fill="currentColor" stroke="none"/>
+    </svg>
+    <p class="eyebrow">Watch accuracy</p>
+    <h1 id="app-name" class="display">How true is your watch?</h1>
+    <p class="lead">Hold your mechanical watch to your iPhone for 20 seconds. ClockCheck listens to it tick and tells you how many seconds a day it gains or loses.</p>
+  </section>
+
+  <div class="get get--b" id="download">
+    <a class="store-badge" href="https://apps.apple.com/app/id6819135896">
+      <picture>
+        <source srcset="/assets/app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+        <img src="/assets/app-store-badge-black.svg" width="156" height="52" alt="Download on the App Store">
+      </picture>
+    </a>
+    <span class="door" aria-label="Android: coming soon"><small>Coming soon for</small><strong>Android</strong></span>
+    <p class="muted after">For iPhone today. Free, with no ads.</p>
+    <details class="notify">
+      <summary><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg><span class="link">Get an email when Android is ready</span></summary>
+      <div class="panel">
+        <form class="notify-form" action="#" onsubmit="return false">
+          <label class="visually-hidden" for="email">Email address</label>
+          <input id="email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
+          <button class="pill pill--primary" type="submit">Notify me</button>
+        </form>
+        <p class="fine">One email, when it launches. Nothing else.</p>
+      </div>
+    </details>
+  </div>
+
+  <section class="section screens" aria-labelledby="screens-title">
+    <p class="eyebrow">Inside the app</p>
+    <h2 id="screens-title" class="title">From one tick to a whole watch box.</h2>
+    <div class="carousel">
+      <ul class="screens-row" tabindex="0" aria-label="ClockCheck screens, scrolls sideways">
+        <li class="screen"><figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/screens/01-dark.png"><img width="720" height="1561" src="/images/screens/01.png" alt="The Check screen: a saffron panel asking &ldquo;How true is your watch?&rdquo;, a beat rate picker and a Start check button" loading="lazy" decoding="async"></picture><span class="island" aria-hidden="true"></span></div><figcaption>Start a check</figcaption></figure></li>
+        <li class="screen"><figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/screens/02-dark.png"><img width="720" height="1561" src="/images/screens/02.png" alt="A result: the watch runs 5.1 seconds slow per day, with high confidence, a tick trace and 28,800 beats per hour" loading="lazy" decoding="async"></picture><span class="island" aria-hidden="true"></span></div><figcaption>Your rate, in plain English</figcaption></figure></li>
+        <li class="screen"><figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/screens/03-dark.png"><img width="720" height="1561" src="/images/screens/03.png" alt="The Watch Box: a grid of line-drawn watches, each with its average rate and number of checks" loading="lazy" decoding="async"></picture><span class="island" aria-hidden="true"></span></div><figcaption>Your whole collection</figcaption></figure></li>
+        <li class="screen"><figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/screens/04-dark.png"><img width="720" height="1561" src="/images/screens/04.png" alt="One watch&#x27;s page: a saffron panel with its average rate over the last 30 days, and the advice &ldquo;Running within spec&rdquo;" loading="lazy" decoding="async"></picture><span class="island" aria-hidden="true"></span></div><figcaption>How each watch is doing</figcaption></figure></li>
+        <li class="screen"><figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/screens/05-dark.png"><img width="720" height="1561" src="/images/screens/05.png" alt="A watch&#x27;s history: every check plotted against the range its movement is made to run, with the list of checks below" loading="lazy" decoding="async"></picture><span class="island" aria-hidden="true"></span></div><figcaption>Every check, against its spec</figcaption></figure></li>
+        <li class="screen"><figure><div class="phone"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/screens/06-dark.png"><img width="720" height="1561" src="/images/screens/06.png" alt="A watch that needs attention: its average rate over the last 30 days and the advice &ldquo;Time for a service&rdquo;" loading="lazy" decoding="async"></picture><span class="island" aria-hidden="true"></span></div><figcaption>Plain service advice</figcaption></figure></li>
+      </ul>
+      <div class="carousel-nav" hidden>
+        <button type="button" class="nav-btn" data-dir="-1" aria-label="Previous screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="nav-btn" data-dir="1" aria-label="Next screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="fine">Screens show sample watches and checks, and follow your device&rsquo;s light or dark setting.</p>
+    <script>
+      (function () {
+        var row = document.querySelector('.screens-row');
+        var nav = document.querySelector('.carousel-nav');
+        if (!row || !nav) return;
+        var prev = nav.querySelector('[data-dir="-1"]');
+        var next = nav.querySelector('[data-dir="1"]');
+        var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        nav.hidden = false;
+        function step() {
+          var one = row.querySelector('.screen');
+          var card = one ? one.getBoundingClientRect().width + 16 : 280;
+          // The row is as wide as the window, so on a wide one a click moves several screens at once,
+          // always leaving the last one in view.
+          return card * Math.max(1, Math.floor(row.clientWidth / card) - 1);
+        }
+        function update() {
+          prev.disabled = row.scrollLeft < 4;
+          next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+        }
+        nav.addEventListener('click', function (e) {
+          var b = e.target.closest('button');
+          if (b) row.scrollBy({ left: b.getAttribute('data-dir') * step(), behavior: smooth ? 'smooth' : 'auto' });
+        });
+        row.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      })();
+    </script>
+  </section>
+
+  <section class="section" aria-labelledby="how">
+    <p class="eyebrow">The 20-second check</p>
+    <h2 id="how" class="title">A timegrapher in your pocket.</h2>
+    <p class="section-lead">It works like the machine a watchmaker uses, with the microphone already in your phone.</p>
+    <div class="how">
+      <ol class="steps">
+        <li><span class="n" aria-hidden="true">01</span><span><span class="t">Find a quiet room</span><span class="d">Phone face up on a table.</span></span></li>
+        <li><span class="n" aria-hidden="true">02</span><span><span class="t">Case back to the microphone</span><span class="d">The holes on the phone&rsquo;s bottom edge.</span></span></li>
+        <li><span class="n" aria-hidden="true">03</span><span><span class="t">Stay still for 20 seconds</span><span class="d">ClockCheck listens to every tick and times it.</span></span></li>
+      </ol>
+      <figure class="result" aria-label="An example result">
+        <span class="badge">Example result</span>
+        <div class="rate">&minus;5.1<small>seconds slow per day</small></div>
+        <p class="verdict">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 12.4 2.9 2.9 5.6-6"/></svg>
+          Excellent for a mechanical watch
+        </p>
+        <p class="confidence">High confidence. Clear ticks, heard all the way through.</p>
+        <dl class="stats">
+          <div><dt>beats per hour</dt><dd>28,800</dd></div>
+          <div><dt>beat error</dt><dd>0.0 ms</dd></div>
+          <div><dt>ticks heard</dt><dd>159/160</dd></div>
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what">
+    <p class="eyebrow">What you get</p>
+    <h2 id="what" class="title">Plain numbers, and how far to trust them.</h2>
+    <ul class="features">
+      <li class="feature">
+        <h3>Honest about how sure it is</h3>
+        <p>Every result has a High, Medium or Low confidence rating. If the room was noisy or the watch moved, ClockCheck says so, and rounds the number instead of pretending to be precise.</p>
+      </li>
+      <li class="feature">
+        <h3>A verdict in plain English</h3>
+        <p>From &ldquo;Exceptional accuracy&rdquo; to &ldquo;Well off &mdash; may need regulating or service&rdquo;, so you know what the number means. Within two seconds a day earns a crown.</p>
+      </li>
+      <li class="feature">
+        <h3>Finds the beat rate for you</h3>
+        <p>It works out whether your movement beats 18,000 or 28,800 times an hour on its own. Know yours? Pick it by hand, from 14,400 to 36,000.</p>
+      </li>
+      <li class="feature">
+        <h3>A result worth sharing</h3>
+        <p>Make a picture of your result, with the rate, the verdict and the beat error, and send it anywhere from the share sheet.</p>
+      </li>
+    </ul>
+    <p class="fine">ClockCheck is a quick desk check for mechanical watches, not a lab instrument. For a serious regulation job, ask your watchmaker.</p>
+  </section>
+
+  <section class="section" aria-labelledby="watchbox">
+    <div class="watchbox">
+      <div>
+        <p class="eyebrow">Free too</p>
+        <h2 id="watchbox" class="title">The Watch Box.</h2>
+        <p class="lead">The check is free, and so is the Watch Box. It remembers, so you can see how each watch keeps time over weeks and months.</p>
+      </div>
+      <ul class="ticks">
+        <li>Your whole collection in one place, with a wish list for the ones you&rsquo;d like.</li>
+        <li>Save each check to the watch it was for.</li>
+        <li>A simple chart of your readings against what that movement is designed to do.</li>
+        <li>Plain service advice when a watch drifts outside its movement&rsquo;s range.</li>
+        <li>Your own photo of each watch.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="private">
+    <p class="eyebrow">Privacy</p>
+    <h2 id="private" class="title">The sound stays on your phone.</h2>
+    <p class="lead">It&rsquo;s analysed on your phone and never uploaded. A check saves nothing unless you choose to save it to a watch, and then it stays on your phone. No account, no ads, no tracking. <a href="/privacy/">Read the privacy policy</a>.</p>
+  </section>
+
+  <section class="section" aria-labelledby="coffee">
+    <div class="coffee">
+      <p class="eyebrow">Say thanks</p>
+      <h2 id="coffee" class="title">Buy me a coffee.</h2>
+      <p class="lead">ClockCheck is free, with no ads and nothing to unlock. If you like it, you can say thanks with a coffee, once or every month. Everything works the same either way.</p>
+      <a class="pill pill--primary" href="https://buymeacoffee.com/clockcheck" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3v2M12.5 3v2"/></svg>
+        Buy me a coffee
+      </a>
+      <p class="fine">Opens Buy Me a Coffee&rsquo;s own website, which has its own privacy policy.</p>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <nav aria-label="Footer"><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+    <p><a href="mailto:hello@clockcheck.app">hello@clockcheck.app</a></p>
+  </div>
+</footer>
+</body>
+</html>
