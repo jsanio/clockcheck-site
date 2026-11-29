@@ -30,6 +30,8 @@ EMAIL = "hello@clockcheck.app"
 
 
 def layout(*, title: str, description: str, path: str, body: str, home: bool = False) -> str:
+    # The Android sign-up box lives on the home page only (pre-release).
+    notify_tag = '\n<script src="/assets/notify.js" defer></script>' if home else ''
     page_title = "ClockCheck: Watch Accuracy" if home else f"{title} · ClockCheck"
     canonical = f"https://clockcheck.app{path}"
 
@@ -69,7 +71,7 @@ def layout(*, title: str, description: str, path: str, body: str, home: bool = F
 <link rel="preload" href="/assets/fonts/Figtree-400Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/InstrumentSerif-400Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/motion.js" defer></script>
+<script src="/assets/motion.js" defer></script>{notify_tag}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -160,6 +160,35 @@ td, th { text-wrap: balance; }
 .pill:active { transform: scale(0.97); opacity: 0.8; }
 .store-badge { display: inline-block; line-height: 0; border-radius: 10px; }
 .store-badge img { display: block; }
+.get--b { align-items: flex-start; }
+/* The "Coming soon for Android" box: the same size as the App Store badge, but an outline, not a button. */
+.door { display: inline-flex; flex-direction: column; justify-content: center; gap: 1px; box-sizing: border-box; width: 156px; height: 52px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--pill-border); color: var(--text); }
+.door small { font: 600 11px/1 var(--font-body); letter-spacing: 0.04em; color: var(--text-secondary); }
+.door strong { font: 600 22px/1.05 var(--font-body); letter-spacing: -0.01em; }
+.get--b .after { flex-basis: 100%; margin: 4px 0 0; }
+/* Android sign-up (pre-release only; see the note in _src/home.html). */
+details.notify { flex-basis: 100%; margin: 0; }
+details.notify > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 600 17px/22px var(--font-body); color: var(--text); }
+details.notify > summary::-webkit-details-marker { display: none; }
+details.notify > summary .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+details.notify > summary svg { transition: transform 200ms ease; }
+details.notify[open] > summary svg { transform: rotate(90deg); }
+details.notify .panel { margin: 8px 0 0; max-width: 460px; }
+.notify-form { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.notify-form[hidden], .notify-form [hidden], #notify-fallback[hidden] { display: none; }
+.notify-form input[type="email"] { flex: 1 1 170px; min-width: 0; min-height: 52px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--pill-border); background: var(--surface); color: var(--text); font: 400 17px/22px var(--font-body); }
+.notify-form input[type="email"]::placeholder { color: var(--text-secondary); opacity: 1; }
+.notify-form input[type="email"]:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.notify-form button { cursor: pointer; border: 0; flex: 0 0 auto; }
+.notify-form button:disabled { opacity: 0.6; cursor: default; }
+.notify-form .consent { flex-basis: 100%; margin: 0; }
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+details.notify .notify-status { margin: 10px 0 0; color: var(--text); font-size: 17px; line-height: 1.45; }
+.notify-status:focus { outline: none; }
+.notify-status:empty { display: none; }
+.notify-status.is-error::before { content: "Not sent. "; font-weight: 700; }
+details.notify .fine { margin: 10px 0 0; }
+details.notify .notify-form .consent { margin: 0; }
 .badge { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--pill-border); font: 700 12px/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
 
 /* ---------- Sections ---------- */

@@ -14,7 +14,7 @@
     <p class="lead">Hold your mechanical watch to your iPhone for 20 seconds. ClockCheck listens to it tick and tells you how many seconds a day it gains or loses.</p>
   </section>
 
-  <div class="get" id="download">
+  <div class="get get--b" id="download">
     <!--
       Apple's official "Download on the App Store" badge (artwork from
       https://developer.apple.com/app-store/marketing/guidelines/, not redrawn), saved in /assets so no
@@ -27,7 +27,34 @@
         <img src="/assets/app-store-badge-black.svg" width="156" height="52" alt="Download on the App Store">
       </picture>
     </a>
-    <p class="muted">For iPhone. Free, with no ads.</p>
+    <span class="door"><small>Coming soon for</small><strong>Android</strong></span>
+    <p class="muted after">For iPhone today. Free, with no ads.</p>
+    <!--
+      Android sign-up (pre-release only; remove this block, the .door above, assets/notify.js and the
+      _apps-script folder's deployment once the Android version is out and the list is deleted).
+      Nothing is sent until someone taps "Notify me". data-endpoint is the Google Apps Script web app that
+      appends one row to the private "ClockCheck Android list" sheet (see _apps-script/android-list.gs).
+      While it says ENDPOINT-NOT-SET-YET the form stays hidden and the email link shows instead.
+      data-consent is the version label of the consent wording below: change both together, and add the
+      new label to ALLOWED_CONSENT_VERSIONS in the script.
+    -->
+    <details class="notify">
+      <summary>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="link">Get an email when Android is ready</span>
+      </summary>
+      <div class="panel">
+        <form class="notify-form" data-notify data-endpoint="ENDPOINT-NOT-SET-YET" data-consent="2026-11-29-v1" method="post" hidden>
+          <label class="visually-hidden" for="notify-email">Email address</label>
+          <input id="notify-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Your email" required maxlength="254">
+          <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="pill pill--primary" type="submit">Notify me</button>
+          <p class="fine consent">By tapping Notify me, you agree that ClockCheck may use your email address to send you one email when the Android version is ready. We use it for nothing else. <a href="/privacy/#android-list">Privacy policy</a></p>
+        </form>
+        <p id="notify-fallback" class="fine">Email <a href="mailto:hello@clockcheck.app?subject=Tell%20me%20when%20ClockCheck%20for%20Android%20is%20ready">hello@clockcheck.app</a> and I&rsquo;ll send you one note when the Android version is ready.</p>
+        <p id="notify-status" class="fine notify-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
   </div>
 
   <!-- screens:start
