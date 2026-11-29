@@ -25,6 +25,14 @@ var ALLOWED_CONSENT_VERSIONS = ['2026-11-29-v1'];
 // Stops a flood of fake sign-ups from filling the sheet. A real list will be far smaller.
 var MAX_ROWS = 5000;
 
+// At most this many sign-ups are accepted in any one minute (all visitors together; the script cannot see
+// who is sending). A real rush of interest stays well under it; a script hammering the box does not.
+var MAX_PER_MINUTE = 30;
+
+// The backstop in the privacy policy: a sign-up older than this many days is deleted by the daily
+// clean-up (run installDailyCleanup once to switch it on). Keep it equal to the policy.
+var RETENTION_DAYS = 365;
+
 function doPost(e) {
   var result;
   try {
@@ -47,6 +55,8 @@ function handleSignup_(p) {
   if (String(p.website || '').length > 0) return { ok: true };
 
   var email = String(p.email || '').trim();
+  // An address starting with = + - or @ could be read as a formula if the list is ever exported to a spreadsheet.
+  if (/^[=+\-@]/.test(email)) return { ok: false, error: 'invalid_email' };
   if (email.length < 6 || email.length > 254 || !/^[^\s@,;<>"']+@[^\s@,;<>"']+\.[^\s@,;<>"']{2,}$/.test(email)) {
     return { ok: false, error: 'invalid_email' };
   }
@@ -63,6 +73,13 @@ function handleSignup_(p) {
 
     var last = sheet.getLastRow();
     if (last >= MAX_ROWS) return { ok: false, error: 'server' };
+
+    // One shared counter per minute (the lock above makes the count safe).
+    var cache = CacheService.getScriptCache();
+    var key = 'n' + Math.floor(Date.now() / 60000);
+    var count = Number(cache.get(key) || 0) + 1;
+    if (count > MAX_PER_MINUTE) return { ok: false, error: 'busy' };
+    cache.put(key, String(count), 120);
 
     // Already on the list: say ok and store nothing new (and never reveal that they were).
     if (last >= 2) {
@@ -82,6 +99,37 @@ function handleSignup_(p) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Deletes every sign-up older than RETENTION_DAYS. Runs daily once installDailyCleanup() has been run.
+ * Deleting rows leaves them in the sheet's version history for a while; when the list is finished,
+ * delete the whole sheet file and empty the Drive trash (see the privacy policy and the removal checklist).
+ */
+function deleteExpiredRows() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+    var last = sheet ? sheet.getLastRow() : 0;
+    if (last < 2) return;
+    var cutoff = Date.now() - RETENTION_DAYS * 86400000;
+    var times = sheet.getRange(2, 1, last - 1, 1).getValues();
+    for (var i = times.length - 1; i >= 0; i--) { // bottom to top, so row numbers stay right
+      var t = Date.parse(String(times[i][0]));
+      if (!isNaN(t) && t < cutoff) sheet.deleteRow(i + 2);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Run this once from the editor to switch the daily clean-up on (it replaces any earlier one).
+function installDailyCleanup() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'deleteExpiredRows') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('deleteExpiredRows').timeBased().everyDays(1).atHour(3).create();
 }
 
 function json_(obj) {

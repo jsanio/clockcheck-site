@@ -39,7 +39,7 @@
 
   function done() {
     form.hidden = true;
-    say('Thanks. You\u2019re on the list. You\u2019ll get one email when ClockCheck for Android is ready, and nothing else.', false);
+    say('Thanks. You\u2019re on the list. You\u2019ll get one email when ClockCheck for Android is ready, and nothing else. Changed your mind? Email hello@clockcheck.app and I\u2019ll delete it.', false);
     status.setAttribute('tabindex', '-1');
     status.focus();
   }

@@ -91,8 +91,8 @@
           <label class="visually-hidden" for="notify-email">Email address</label>
           <input id="notify-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Your email" required maxlength="254">
           <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <button class="pill pill--primary" type="submit">Notify me</button>
-          <p class="fine consent">By tapping Notify me, you agree that ClockCheck may use your email address to send you one email when the Android version is ready. We use it for nothing else. <a href="/privacy/#android-list">Privacy policy</a></p>
+          <button class="pill pill--primary" type="submit" aria-describedby="notify-consent">Notify me</button>
+          <p id="notify-consent" class="fine consent">By tapping Notify me, you agree that ClockCheck may use your email address to send you one email when the Android version is ready. We use it for nothing else, and you can ask us to delete it at any time. <a href="/privacy/#android-list">Privacy policy</a></p>
         </form>
         <p id="notify-fallback" class="fine">Email <a href="mailto:hello@clockcheck.app?subject=Tell%20me%20when%20ClockCheck%20for%20Android%20is%20ready">hello@clockcheck.app</a> and I&rsquo;ll send you one note when the Android version is ready.</p>
         <p id="notify-status" class="fine notify-status" role="status" aria-live="polite"></p>
