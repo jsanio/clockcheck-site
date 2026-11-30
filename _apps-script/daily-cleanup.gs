@@ -1,10 +1,11 @@
 /**
- * ClockCheck: optional daily clean-up for the Android sign-up list. NOT deployed yet.
+ * ClockCheck: daily clean-up for the Android sign-up list.
  *
- * Add this as a second file in the same Apps Script project (File > + > Script), then run
- * installDailyCleanup once from the editor. It needs one extra permission (running on a schedule),
- * which is why it is kept apart from the sign-up script until the retention period in the privacy
- * policy is decided. Keep RETENTION_DAYS equal to the policy's backstop.
+ * A second file in the same Apps Script project as android-list.gs. Switched on 2026-11-30 (Jason's
+ * go-ahead) by running installDailyCleanup once from the editor; that needed one extra Google permission
+ * (running on a schedule). Every day around 3am it deletes each sign-up older than RETENTION_DAYS, which is
+ * the 12-month backstop promised in the privacy policy. Keep RETENTION_DAYS equal to the policy.
+ * To switch it off: delete the trigger under "Triggers" (the clock icon) in the Apps Script editor.
  */
 
 // The backstop in the privacy policy: a sign-up older than this many days is deleted by the daily
